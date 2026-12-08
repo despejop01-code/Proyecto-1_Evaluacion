@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PokeMart Games - Contacto</title>
+    <link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body>
+    <header class="cabecera-principal">
+        <div class="contenedor-logo">
+            <img src="/imagenes/master-ball-pokemon-free-vector.jpg" alt="Logotipo" class="logo">
+            <span class="nombre-marca">PokeMart Games</span>
+        </div>
+        <nav class="menu-navegacion">
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="contenido.html" class="activo">Catálogo</a></li>
+                <li><a href="oferta.html">Oferta Destacada</a></li>
+                <li><a href="contactos.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="contacto-principal">
+        <h1>Centro de Atención al Entrenador</h1>
+        <p>¿Tienes dudas con el estado de algún cartucho o buscas un juego específico?
+            Rellena este formulario:</p>
+        
+        <!-- Input 1: TEXT con Regex (solo letras y espacios de 3 a 30 caracteres) -->
+
+        <form class="formulario-contacto" action="#" method="post">
+            <div class="campo">
+                <label for="nombre">Nombre de Entrenador (mínimo 3 letras):</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Ej, Ash Ketchum" required
+                    pattern="^[A-Za-zÁÉÍÓÚáéíóúñÑ ]{3,30}$">
+            </div>
+
+            <!-- Input 2: EMAIL con validación nativa -->
+
+            <div class="campo">
+                <label for="email">Correo Electrónico:</label>
+                <input type="email" id="email" name="email" placeholder="entrenador@correo.com" required>
+            </div>
+
+            <!-- Input 3: TEL con Regex (9 dígitos españoles: empieza por 6, 7, 8 o 9) -->
+
+            <div class="campo">
+                <label for="telefono">Teléfono (9 dígitos):</label>
+                <input type="tel" id="telefono" name="telefono" placeholder="612345678" required
+                    pattern="^[6789][0-9]{8}$">
+            </div>
+
+            <!-- Input 4: NUMBER (Cantidad de cartuchos deseados) -->
+
+            <div class="campo">
+                <label for="cantidad">Número de juegos que deseas pedir (1 a 5):</label>
+                <input type="number" id="cantidad" name="cantidad" min="1" max="5" value="1" required>
+            </div>
+
+            <!-- Área de texto libre -->
+
+            <div class="campo">
+                <label for="mensaje">Consulta o Detalles del Pedido:</label>
+                <textarea name="mensaje" id="mensaje" rows="4" placeholder="Escribe aquí tu duda...">
+                </textarea>
+            </div>
+
+            <!-- Botón de Envío -->
+
+            <button type="submit" class="boton boton-primario">Enviar Mensaje</button>
+        </form>
+    </main>
+    <footer class="pie-pagina">
+        <p>&copy; 2026 PokéMart Games - Proyecto 1ª Evaluación Lenguaje de Marcas (DAM)</p>
+    </footer>
+</body>
+</html>
