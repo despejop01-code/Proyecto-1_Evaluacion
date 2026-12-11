@@ -1,0 +1,107 @@
+/* ==========================================================================
+1. RESET BÁSICO Y ESTRUCTURA GENERAL (BODY / MAIN)
+========================================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background-color: #f4f6f9;
+    color: #2b2d42;
+
+    /* Hace que el footer siempre quede abajo aunque haya poco contenido */
+
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+/* ==========================================================================
+2. CABECERA, LOGOTIPO Y MENÚ DE NAVEGACIÓN (COMÚN A LOS 5 HTML)
+========================================================================== */
+
+.cabecera-principal{
+    background-color: #2b2d42;
+    color: #ffffff;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    border-bottom: 4px solid #cc0000;
+}
+
+.contenedor-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Afecta al logo en todas las páginas (tenga o no class="logo") */
+.contenedor-logo img, .logo {
+    width: 48px; 
+    height: 48px;
+    object-fit: cover;
+    border-radius: 50%;
+    background-color: #ffffff;
+    padding: 2px;
+    border: 2px solid #ffcc00;
+}
+
+.contenedor-logo h1{
+    margin: 0;
+    line-height: 1;
+}
+
+/* Cubre nombre_marca (index/catalogo/destacado/oferta) y nombre-marca (contactos) */
+
+.nombre_marca, .nombre-marca {
+    font-size: 1.4rem;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+}
+
+.menu-navegacion ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+}
+
+.menu-navegacion a {
+    display: inline-block;
+    color: #edf2f4;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.15s ease;
+}
+
+/* Requisito 3: Estilo distinto en :hover y :active */
+
+.menu-navegacion a:hover {
+    background-color: #8b0000;
+    transform: scale(0.95);
+}
+
+.menu-navegacion a.activo {
+    border-bottom: 3px solid #ffcc00;
+}
+
+/* ==========================================================================
+3. BOTONES GLOBALES (:hover y :active)
+========================================================================== */
+
+.boton, .boton-primario, .
