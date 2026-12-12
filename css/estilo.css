@@ -92,6 +92,11 @@ main {
 /* Requisito 3: Estilo distinto en :hover y :active */
 
 .menu-navegacion a:hover {
+    background-color: #cc0000;
+    color: #ffffff;
+}
+
+.menu-navegacion a:active {
     background-color: #8b0000;
     transform: scale(0.95);
 }
@@ -104,4 +109,491 @@ main {
 3. BOTONES GLOBALES (:hover y :active)
 ========================================================================== */
 
-.boton, .boton-primario, .
+.boton, .boton-primario, .boton-secundario {
+    display: inline-block;
+    padding: 10px 20px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.boton-primario {
+    background-color: #cc0000;
+    color: #ffffff;
+}
+
+.boton-primario:hover {
+    background-color: #e60000;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(204, 0, 0, 0.3);
+}
+
+.boton-primario:active {
+    background-color: #8b0000;
+    transform: translateY(1px) scale(0.97);
+}
+
+.boton-secundario {
+    background-color: #2b2d42;
+    color: #ffffff;
+    margin: 0.4rem;
+}
+
+.boton-secundario:hover {
+    background-color: #cc0000;
+    transform: translateY(-2px);
+}
+
+.boton-secundario:active {
+    background-color: #8b0000;
+    transform: scale(0.97);
+}
+
+/* ==========================================================================
+   4. LANDING PAGE (index.html -> main.bienvenida--)
+   ========================================================================== */
+/* Primera <section> de bienvenida dentro de main.bienvenida-- */
+
+.bienvenida-- > section:first-child {
+    text-align: center;
+    padding: 4rem 1.5rem;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e0e4eb;
+}
+
+.bienvenida-- > section:first-child h1 {
+    font-size: 2.3rem;
+    color: #cc0000;
+    margin-bottom: 1rem;
+}
+
+.bienvenida-- > section:first-child p {
+    font-size: 1.1rem;
+    max-width: 650px;
+    margin: 0 auto 2rem auto;
+    color: #4a4e69;
+}
+
+.seccion-info, .seccion-ventajas, .seccion-llamada {
+    max-width: 1050px;
+    margin: 3rem auto;
+    padding: 0 1.5rem;
+    text-align: center;
+}
+
+.seccion-info h2, .seccion-ventajas h2, .seccion-llamada h2 {
+    font-size: 1.7rem;
+    margin-bottom: 1.2rem;
+    color: #2b2d42;
+}
+
+.bloques-informativos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.bloque {
+    background-color: #ffffff;
+    padding: 1.5rem;
+    border-radius: 10px;
+    border: 1px solid #e0e0e0;
+    border-top: 4px solid #cc0000;
+    flex: 1 1 260px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+}
+
+.bloque:hover {
+    transform: translateY(-4px);
+}
+
+.bloque h3 {
+    margin-bottom: 0.6rem;
+    color: #2b2d42;
+}
+
+.lista-ventajas {
+    list-style: none;
+    max-width: 600px;
+    margin: 1rem auto;
+    text-align: left;
+    background-color: #ffffff;
+    padding: 1.5rem 2rem;
+    border-radius: 10px;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.04);
+}
+
+.lista-ventajas li {
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.lista-ventajas li::before {
+    content: "✔ ";
+    color: #cc0000;
+    font-weight: bold;
+}
+
+.lista-ventajas li:last-child {
+    border-bottom: none;
+}
+
+.seccion-llamada p {
+    margin-bottom: 1.2rem;
+}
+
+.seccion-llamada hr {
+    border: none;
+    height: 1px;
+    background-color: #dcdcdc;
+    max-width: 280px;
+    margin: 0.8rem auto;
+}
+
+/* ==========================================================================
+5. CATÁLOGO (contenido.html -> DISPLAY Y TRANSICIÓN DE TARJETAS)
+========================================================================== */
+
+.catalogo-principal {
+    max-width: 1250px;
+    margin: 2.5rem auto;
+    padding: 0 1.5rem;
+    text-align: center;
+}
+
+.catalogo-principal h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.subtitulo {
+    margin-bottom: 2rem;
+    color: #555555;
+}
+
+/* Requisito 9: Tarjetas flexibles que pasan a la fila siguiente según pantalla */
+
+.contenedor-catalogo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+}
+
+.tarjeta-juego {
+    background-color: #ffffff;
+    border: 1px solid #dcdcdc;
+    border-radius: 10px;
+    width: 260px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Requisito 6: Se agranda ligeramente al pasar el ratón */
+
+.tarjeta-juego:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.tarjeta-juego h3 {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    color: #2b2d42;
+}
+
+.imagen-juego {
+    width: 100%;
+    height: 210px;
+    object-fit: contain;
+    background-color: #f9fafc;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    padding: 4px;
+}
+
+.descripcion-corta {
+    font-size: 0.88rem;
+    color: #555555;
+    margin-bottom: 10px;
+}
+
+.valoracion {
+    font-weight: bold;
+    color: #d4a017;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+}
+
+.boton-tarjeta {
+    background-color: #2b2d42;
+    color: #ffffff;
+    font-size: 0.88rem;
+    padding: 9px 14px;
+}
+
+.boton-tarjeta:hover {
+    background-color: #cc0000;
+}
+
+.boton-tarjeta:active {
+    background-color: #8b0000;
+    transform: scale(0.96);
+}
+
+/* Tarjetas destacadas y de oferta */
+
+.tarjeta-juego.destacado {
+    border: 2px solid #ffcc00;
+    background-color: #fffdf2;
+}
+
+.etiqueta-destacado {
+    position: absolute;
+    top: -10px;
+    right: 12px;
+    background-color: #ffcc00;
+    color: #2b2d42;
+    font-size: 0.75rem;
+    font-weight: bold;
+    padding: 3px 10px;
+    border-radius: 12px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+/* ==========================================================================
+6. PÁGINAS DE DETALLE (destacado.html y oferta.html)
+========================================================================== */
+
+.detalle-principal {
+    max-width: 950px;
+    margin: 2.5rem auto;
+    padding: 0 1.5rem;
+}
+
+.detalle-principal > h1, .detalle-principal > .subtitulo {
+    text-align: center;
+}
+
+.detalle-principal hr {
+    border: none;
+    height: 2px;
+    background-color: #e0e4eb;
+    margin: 3rem 0;
+}
+
+.bloque-destacado {
+    background-color: #ffffff;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.bloque-destacado h2 {
+    color: #cc0000;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 0.5rem;
+}
+
+.detalle-producto {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    align-items: flex-start;
+}
+
+.detalle-imagen img {
+    width: 240px;
+    max-width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+.detalle-texto {
+    flex: 1 1 350px;
+}
+
+.detalle-texto h3 {
+    margin-bottom: 0.6rem;
+}
+
+.caja-enlace {
+    margin-top: 1.2rem;
+}
+
+.enlace-externo {
+    color: #cc0000;
+    font-weight: bold;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.enlace-externo:hover {
+    color: #8b0000;
+    border-bottom-color: #8b0000;
+}
+
+.enlace-externo:active {
+    color: #2b2d42;
+}
+
+.seccion-video {
+    margin: 2rem 0;
+}
+
+.seccion-video h3, .seccion-tabla h3 {
+    margin-bottom: 1rem;
+}
+
+.contenedor-video iframe {
+    width: 100%;
+    max-width: 600px;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    border: none;
+    border-radius: 8px;
+}
+
+/* Requisito 7: Tabla estructurada con cabecera, cuerpo, pie y filas separadas */
+
+.tabla-detalles {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.8rem;
+    background-color: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.tabla-detalles th, .tabla-detalles td {
+    padding: 12px 15px;
+    border: 1px solid #dee2e6;
+    text-align: left;
+}
+
+.tabla-detalles thead {
+    background-color: #2b2d42;
+    color: #ffffff;
+}
+
+/* Separa visualmente las filas contiguas (cebrado) */
+
+.tabla-detalles tbody tr:nth-child(even) {
+    background-color: #f1f3f5;
+}
+
+.tabla-detalles tbody tr:hover {
+    background-color: #e9ecef;
+}
+
+.tabla-detalles tfoot {
+    background-color: #e2e6ea;
+    font-size: 0.88rem;
+    font-style: italic;
+    color: #495057;
+}
+
+/* ==========================================================================
+7. FORMULARIO Y VALIDACIÓN VISUAL (contactos.html)
+========================================================================== */
+
+.contacto-principal {
+    max-width: 600px;
+    margin: 2.5rem auto;
+    padding: 2rem;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow:0 4px 12px rgba(0, 0, 0, 0.08) ;
+}
+
+.contacto-principal h1 {
+    color: #2b2d42;
+    margin-bottom: 0.5rem;
+}
+
+.formulario-contacto {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 2px solid #dee2e6;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+/* Requisito 5: Color representativo de validación general del formulario completo */
+
+.formulario-contacto:valid {
+    border-color: #28a745;
+    background-color: #f8fff9;
+}
+
+.formulario-contacto:invalid {
+    border-color: #dc3545;
+    background-color: #fffafa;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: left;
+}
+
+.campo label {
+    font-weight: 600;
+    font-size: 0.92rem;
+}
+
+.campo input, .campo textarea {
+    padding: 10px;
+    border: 2px solid #cccccc;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.campo input:focus, .campo textarea:focus {
+    border-color: #2b2d42;
+}
+
+/* Requisito 5: Color de validación de cada campo */
+
+.campo input:valid {
+    border-color: #28a745;
+    background-color: #f3fff5;
+}
+
+.campo input:not(:placeholder-shown):invalid {
+    border-color: #dc3545;
+    background-color: #fff5f5;
+}
+
+/* ==========================================================================
+8. PIE DE PÁGINA (COMÚN A LOS 5 HTML)
+========================================================================== */
+
+.pie-pagina {
+    background-color: #2b2d42;
+    color: #cccccc;
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: 3rem;
+    font-size: 0.88rem;
+    border-top: 3px solid #cc0000;
+}
